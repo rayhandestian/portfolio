@@ -64,6 +64,11 @@ const postLang = lang === 'en' ? undefined : 'en';
     border-bottom: 1px solid var(--color-border);
   }
 
+  /* The next section's hairline closes the list. */
+  .post-list li:last-child {
+    border-bottom: 0;
+  }
+
   .post {
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);

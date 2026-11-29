@@ -76,25 +76,24 @@ const roles = String(t('hero.tagline')).split(' · ');
   }
 
   .hero-name {
-    font-size: clamp(3rem, 8vw, 6.25rem);
+    font-size: clamp(2.5rem, 8vw, 6.25rem);
     line-height: 0.98;
     letter-spacing: -0.03em;
   }
 
+  /* Roles stack under the name, so the dot separators are hidden. */
   .hero-tagline {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
     margin-top: var(--space-lg);
     font-size: var(--text-lg);
-    font-weight: 500;
-    color: var(--color-text-primary);
+    color: var(--color-text-secondary);
   }
 
   .hero-sep {
-    color: var(--color-accent);
-    font-weight: 700;
+    display: none;
   }
 
   .hero-description {
@@ -134,18 +133,6 @@ const roles = String(t('hero.tagline')).split(' · ');
       margin-top: 0;
     }
 
-    /* Roles stack under the name, so the dot separators are not needed. */
-    .hero-tagline {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.2rem;
-      font-weight: 400;
-      color: var(--color-text-secondary);
-    }
-
-    .hero-sep {
-      display: none;
-    }
   }
 
   @media (max-width: 640px) {
