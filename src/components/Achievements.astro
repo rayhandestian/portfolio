@@ -368,7 +368,7 @@ const rows = (n: number) => `--rows: ${Math.ceil(n / 2)}`;
 
   /* CVE rows add the CVSS score as a column on the left. */
   .cve {
-    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
     grid-template-areas:
       "score title ref"
       "score sub meta";
@@ -378,11 +378,11 @@ const rows = (n: number) => `--rows: ${Math.ceil(n / 2)}`;
     grid-area: score;
     align-self: center;
     justify-self: start;
-    padding: 0.3rem 0.4rem;
+    padding: 0.35rem 0.45rem;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: var(--text-xl);
     font-weight: 500;
     line-height: 1;
     color: var(--color-text-primary);
@@ -403,7 +403,7 @@ const rows = (n: number) => `--rows: ${Math.ceil(n / 2)}`;
     }
 
     .cve {
-      grid-template-columns: 2.5rem auto minmax(0, 1fr);
+      grid-template-columns: 3.5rem auto minmax(0, 1fr);
       grid-template-areas:
         "score title title"
         "score sub sub"
