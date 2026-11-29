@@ -47,7 +47,7 @@ export const en = {
       },
       web_platform: {
         title: "Web Platform",
-        description: "Next.js and TypeScript website with a store (Tripay and Midtrans payments, webhook confirmation, and automated in-game delivery), Discord and Minecraft logins for players, leaderboards, support tickets, and Kaizen Network Wrapped, a shareable yearly recap for each player. Added rate limiting, Turnstile bot protection, and two-factor staff logins with passkeys or codes.",
+        description: "Next.js and TypeScript website with a store (Tripay and Midtrans payments, webhook confirmation, and automated in-game delivery), Discord and Minecraft logins for players, leaderboards, support tickets, and Kaizen Network Wrapped, a shareable yearly recap for each player. Added rate limiting, Turnstile bot protection, and a JWT-authenticated admin panel with two-factor login through passkeys or codes.",
       },
       infrastructure: {
         title: "Infrastructure",

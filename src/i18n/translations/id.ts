@@ -47,7 +47,7 @@ export const id = {
             },
             web_platform: {
                 title: "Platform Web",
-                description: "Situs web Next.js dan TypeScript dengan toko (pembayaran Tripay dan Midtrans, konfirmasi webhook, dan pengiriman otomatis ke dalam game), login pemain lewat Discord dan Minecraft, leaderboard, tiket bantuan, dan Kaizen Network Wrapped, rekap tahunan untuk setiap pemain yang bisa dibagikan. Dilengkapi pembatasan permintaan, perlindungan bot Turnstile, dan login dua faktor staf dengan passkey atau kode.",
+                description: "Situs web Next.js dan TypeScript dengan toko (pembayaran Tripay dan Midtrans, konfirmasi webhook, dan pengiriman otomatis ke dalam game), login pemain lewat Discord dan Minecraft, leaderboard, tiket bantuan, dan Kaizen Network Wrapped, rekap tahunan untuk setiap pemain yang bisa dibagikan. Dilengkapi pembatasan permintaan, perlindungan bot Turnstile, dan panel admin dengan autentikasi JWT serta login dua faktor lewat passkey atau kode.",
             },
             infrastructure: {
                 title: "Infrastruktur",
