@@ -64,22 +64,24 @@ const navLinks = [
     window.matchMedia('(max-width: 900px)').addEventListener('change', (e) => { if (!e.matches) setOpen(false); });
   }
 
-  // Mark the link of the section currently in view, and clear it over sections without a link (hero, blog).
+  // Mark the link of the lowest linked section inside the middle band of the screen, and none over sections without a link (hero, blog). The nav links are in page order, so the last match in byId is the lowest section.
   const byId = new Map(
     Array.from(navLinks)
       .filter(a => a.hash)
       .map(a => [a.hash.slice(1), a] as const)
   );
+  const inBand = new Set<string>();
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      const link = byId.get(entry.target.id);
-      if (!entry.isIntersecting) {
-        link?.removeAttribute('aria-current');
-        return;
-      }
-      byId.forEach(a => a.removeAttribute('aria-current'));
-      link?.setAttribute('aria-current', 'true');
+      if (entry.isIntersecting) inBand.add(entry.target.id);
+      else inBand.delete(entry.target.id);
     });
+    let current: HTMLAnchorElement | undefined;
+    for (const [id, link] of byId) {
+      link.removeAttribute('aria-current');
+      if (inBand.has(id)) current = link;
+    }
+    current?.setAttribute('aria-current', 'true');
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => {
     const section = document.getElementById(id);

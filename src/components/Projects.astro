@@ -390,7 +390,7 @@ const projectGroups = [
     else if (event.key === 'ArrowRight') show(index + 1);
   });
 
-  // Only a one-finger gesture counts as a swipe, so pinch-zooming never changes the image.
+  // Only a one-finger gesture on an unzoomed page counts as a swipe, so pinching or panning a pinch-zoomed page never changes the image.
   let touchStartX = 0;
   let swiping = false;
   dialog.addEventListener('touchstart', (event) => {
@@ -400,6 +400,7 @@ const projectGroups = [
   dialog.addEventListener('touchend', (event) => {
     if (!swiping) return;
     swiping = false;
+    if ((window.visualViewport?.scale ?? 1) > 1) return;
     const dx = event.changedTouches[0].clientX - touchStartX;
     if (canStep() && Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
   });
