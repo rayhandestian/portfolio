@@ -390,9 +390,16 @@ const projectGroups = [
     else if (event.key === 'ArrowRight') show(index + 1);
   });
 
+  // Only a one-finger gesture counts as a swipe, so pinch-zooming never changes the image.
   let touchStartX = 0;
-  dialog.addEventListener('touchstart', (event) => { touchStartX = event.touches[0].clientX; }, { passive: true });
+  let swiping = false;
+  dialog.addEventListener('touchstart', (event) => {
+    swiping = event.touches.length === 1;
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
   dialog.addEventListener('touchend', (event) => {
+    if (!swiping) return;
+    swiping = false;
     const dx = event.changedTouches[0].clientX - touchStartX;
     if (canStep() && Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
   });
@@ -572,8 +579,9 @@ const projectGroups = [
     white-space: nowrap;
   }
 
+  /* The bottom padding leaves room for the last row's focus outline, which .project-group would clip. */
   .project-group-list {
-    padding: 0 var(--space-lg);
+    padding: 0 var(--space-lg) var(--space-xs);
   }
 
   .lightbox {

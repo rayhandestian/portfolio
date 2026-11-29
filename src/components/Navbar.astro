@@ -60,9 +60,11 @@ const navLinks = [
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     navLinks.forEach(link => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    // Close the drawer when the desktop layout takes over, or the page stays locked.
+    window.matchMedia('(max-width: 900px)').addEventListener('change', (e) => { if (!e.matches) setOpen(false); });
   }
 
-  // Mark the link of the section currently in view.
+  // Mark the link of the section currently in view, and clear it over sections without a link (hero, blog).
   const byId = new Map(
     Array.from(navLinks)
       .filter(a => a.hash)
@@ -70,9 +72,13 @@ const navLinks = [
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
+      const link = byId.get(entry.target.id);
+      if (!entry.isIntersecting) {
+        link?.removeAttribute('aria-current');
+        return;
+      }
       byId.forEach(a => a.removeAttribute('aria-current'));
-      byId.get(entry.target.id)?.setAttribute('aria-current', 'true');
+      link?.setAttribute('aria-current', 'true');
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => {

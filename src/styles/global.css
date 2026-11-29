@@ -171,8 +171,7 @@ h3 {
   font-size: var(--text-xl);
 }
 
-/* Serif display headings: every h1 (hero, blog, post, 404), section titles,
-   the featured project and blog post titles. Card titles and labels stay Geist. */
+/* Serif display headings: every h1 (hero, blog, post, 404), section titles, the featured project and blog post titles. Card titles and labels stay Geist. */
 h1,
 .section-title,
 .featured-title,
@@ -206,8 +205,8 @@ p {
   margin-bottom: var(--space-sm);
 }
 
-/* Hairline between consecutive sections, aligned to the content column. */
-.section + .section > .container::before {
+/* Hairline above every section after the first, aligned to the content column. "~" because the projects lightbox sits between sections. */
+.section ~ .section > .container::before {
   content: "";
   display: block;
   margin-bottom: var(--space-2xl);
@@ -339,6 +338,7 @@ p {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }

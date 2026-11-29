@@ -152,14 +152,14 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
     turnstileToken = null;
   };
 
-  // Re-render the widget in the new theme when the site theme is toggled.
-  // The old token belongs to the removed widget, so it is cleared.
+  // Re-render the widget in the new theme when the site theme is toggled. If Turnstile has not loaded yet, only data-theme is updated and its first render picks it up. The old token belongs to the removed widget, so it is cleared.
   new MutationObserver(() => {
     const turnstile = (window as any).turnstile;
     const widget = document.querySelector<HTMLElement>('.cf-turnstile');
     const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    if (!turnstile || !widget || widget.dataset.theme === theme) return;
+    if (!widget || widget.dataset.theme === theme) return;
     widget.dataset.theme = theme;
+    if (!turnstile) return;
     turnstileToken = null;
     turnstile.remove(widget);
     turnstile.render(widget, {

@@ -83,8 +83,10 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
     color: var(--color-text-muted);
   }
 
+  /* The second content line hides the symbol from screen readers; browsers without alt text keep the first. */
   .post-meta time::before {
     content: "\00B7";
+    content: "\00B7" / "";
     margin-right: var(--space-sm);
   }
 
@@ -208,9 +210,11 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
 
   .post-back::before {
     content: "\2190";
+    content: "\2190" / "";
   }
 
-  @media (max-width: 600px) {
+  /* 640px matches .container, which the footer uses. */
+  @media (max-width: 640px) {
     .blog-shell {
       padding: 0 1.25rem;
     }

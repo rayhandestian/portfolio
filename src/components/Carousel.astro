@@ -1,6 +1,5 @@
 ---
-// Carousel.astro - Project images in a swipeable row with arrow buttons.
-// Each slide opens the shared lightbox in Projects.astro, which steps through the same group.
+// Carousel.astro - Project images in a swipeable row with arrow buttons. Each slide opens the shared lightbox in Projects.astro, which steps through the same group.
 import { useTranslations } from '../i18n/utils';
 
 interface Props {
@@ -40,14 +39,20 @@ const altFor = (i: number) => (images.length > 1 ? `${alt} (${i + 1}/${images.le
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Arrows move one slide and wrap around at either end; swiping is native scroll snapping.
+  // Arrows move one slide and wrap around at either end; swiping is native scroll snapping. While a smooth scroll is running, scrollLeft still points near the old slide, so the slide being scrolled to is kept until scrolling settles.
   document.querySelectorAll<HTMLElement>('.carousel').forEach((carousel) => {
     const track = carousel.querySelector<HTMLElement>('.carousel-track')!;
+    let target: number | null = null;
+    let settle = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => { target = null; }, 150);
+    }, { passive: true });
     const go = (step: number) => {
       const count = track.children.length;
-      const current = Math.round(track.scrollLeft / track.clientWidth);
-      const next = (current + step + count) % count;
-      track.scrollTo({ left: next * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      const from = target ?? Math.round(track.scrollLeft / track.clientWidth);
+      target = (from + step + count) % count;
+      track.scrollTo({ left: target * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     };
     carousel.querySelector('.carousel-prev')?.addEventListener('click', () => go(-1));
     carousel.querySelector('.carousel-next')?.addEventListener('click', () => go(1));
