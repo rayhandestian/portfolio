@@ -12,6 +12,7 @@ const roles = String(t('hero.tagline')).split(' · ');
 
 <section class="hero" id="hero">
   <div class="container hero-container">
+    <div class="hero-heading">
     <h1 class="hero-name animate-fade-in animate-delay-1">{t('hero.name')}</h1>
     <p class="hero-tagline animate-fade-in animate-delay-2">
       {roles.map((role, i) => (
@@ -21,6 +22,8 @@ const roles = String(t('hero.tagline')).split(' · ');
         </>
       ))}
     </p>
+    </div>
+    <div class="hero-body">
     <p class="hero-description animate-fade-in animate-delay-3">
       {t('hero.description')}
     </p>
@@ -41,6 +44,7 @@ const roles = String(t('hero.tagline')).split(' · ');
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         {t('hero.cta_resume')}
       </a>
+    </div>
     </div>
   </div>
 </section>
@@ -72,7 +76,9 @@ const roles = String(t('hero.tagline')).split(' · ');
   }
 
   .hero-name {
-    max-width: 14ch;
+    font-size: clamp(3rem, 8vw, 6.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
   }
 
   .hero-tagline {
@@ -104,6 +110,42 @@ const roles = String(t('hero.tagline')).split(' · ');
     flex-wrap: wrap;
     gap: var(--space-sm);
     margin-top: var(--space-xl);
+  }
+
+  /* Wide screens: name and roles on the left, description and links on the right. */
+  @media (min-width: 960px) {
+    .hero-container {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4rem;
+      align-items: end;
+    }
+
+    .hero-name {
+      max-width: 8ch;
+    }
+
+    .hero-body {
+      padding-left: var(--space-xl);
+      border-left: 1px solid var(--color-border-strong);
+    }
+
+    .hero-body .hero-description {
+      margin-top: 0;
+    }
+
+    /* Roles stack under the name, so the dot separators are not needed. */
+    .hero-tagline {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+    }
+
+    .hero-sep {
+      display: none;
+    }
   }
 
   @media (max-width: 640px) {

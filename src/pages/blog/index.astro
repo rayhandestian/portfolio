@@ -59,7 +59,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   }
 
   .blog-title {
-    font-size: var(--text-3xl);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
   }
 
   .post-list {
@@ -80,8 +80,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 
   .post-heading {
     margin-top: var(--space-xs);
-    font-size: var(--text-xl);
-    font-weight: 600;
+    font-size: var(--text-2xl);
     transition: color 0.15s ease;
   }
 
