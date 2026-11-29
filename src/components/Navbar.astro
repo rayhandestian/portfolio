@@ -23,7 +23,6 @@ const navLinks = [
 <nav class="navbar">
   <div class="navbar-inner">
     <a href={lang === 'id' ? '/id/' : '/'} class="navbar-brand">
-      <span class="navbar-mark" aria-hidden="true">RD</span>
       <span class="navbar-name">{t('hero.name')}</span>
     </a>
 
@@ -122,19 +121,6 @@ const navLinks = [
     letter-spacing: -0.01em;
     color: var(--color-text-primary);
     border-radius: var(--radius-sm);
-  }
-
-  .navbar-mark {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-text-primary);
-    color: var(--color-bg-primary);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
   }
 
   .navbar-content {

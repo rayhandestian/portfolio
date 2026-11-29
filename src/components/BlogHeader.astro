@@ -4,7 +4,6 @@ import ThemeToggle from './ThemeToggle.astro';
 
 <header class="blog-header">
   <a href="/" class="blog-header-home">
-    <span class="blog-header-mark" aria-hidden="true">RD</span>
     Rayhan Destian
   </a>
   <ThemeToggle />
@@ -29,18 +28,5 @@ import ThemeToggle from './ThemeToggle.astro';
     letter-spacing: -0.01em;
     color: var(--color-text-primary);
     border-radius: var(--radius-sm);
-  }
-
-  .blog-header-mark {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-text-primary);
-    color: var(--color-bg-primary);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
   }
 </style>
