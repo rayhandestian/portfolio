@@ -247,31 +247,33 @@ const projectGroups = [
     <h2 class="section-title">{t('projects.title')}</h2>
     <p class="section-subtitle">{t('projects.subtitle')}</p>
     
-    <div class="featured-group">
+    <article class="featured-group">
       <div class="featured-image">
         <button type="button" class="featured-image-button" aria-haspopup="dialog" data-lightbox="/images/projects/kaizenmc-website-1920-1080.webp">
-          <img src="/images/projects/kaizenmc-website-1920-1080.webp" alt={String(t('projects.image')).replace('{title}', t('projects.featured.title'))} loading="lazy" />
+          <img src="/images/projects/kaizenmc-website-1920-1080.webp" alt={String(t('projects.image')).replace('{title}', t('projects.featured.title'))} width="1920" height="1080" loading="lazy" />
         </button>
       </div>
       <div class="featured-content">
-        <div class="featured-text">
+        <div class="featured-head">
           <h3 class="featured-title">{t('projects.featured.title')}</h3>
+          <a href="https://kaizenmc.id" target="_blank" rel="noopener" class="btn btn-outline featured-btn">
+            {t('projects.featured.button')}
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="featured-text">
           <p class="featured-description">
             {t('projects.featured.description')}
           </p>
-          <div class="featured-stats">
+          <dl class="featured-stats">
             {featuredStats.map(stat => (
               <div class="featured-stat">
-                <span class="featured-stat-value">{stat.value}</span>
-                <span class="featured-stat-label">{stat.label}</span>
+                <dt class="featured-stat-label">{stat.label}</dt>
+                <dd class="featured-stat-value">{stat.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
-        <a href="https://kaizenmc.id" target="_blank" rel="noopener" class="btn btn-outline featured-btn">
-          {t('projects.featured.button')}
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
       </div>
       
       <div class="kaizen-areas">
@@ -290,7 +292,7 @@ const projectGroups = [
           </div>
         ))}
       </div>
-    </div>
+    </article>
 
     <div class="project-groups">
       {projectGroups.map(group => (
@@ -381,36 +383,16 @@ const projectGroups = [
 
 <style>
   .featured-group {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     background: var(--color-bg-card);
     border: 1px solid var(--color-card-border);
     box-shadow: var(--shadow-card);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    margin-bottom: var(--space-lg);
+    margin-bottom: var(--space-2xl);
   }
 
-  @media (min-width: 900px) {
-    .featured-group {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      grid-template-areas:
-        "image content"
-        "areas areas";
-    }
-
-    .featured-image { grid-area: image; }
-    .featured-content { grid-area: content; }
-    .kaizen-areas { grid-area: areas; }
-
-    .featured-image {
-      border-right: 1px solid var(--color-border);
-    }
-  }
-
+  /* Cover story: wide image, then title beside the description and stats. */
   .featured-image {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
     background: var(--color-bg-secondary);
     border-bottom: 1px solid var(--color-border);
   }
@@ -418,8 +400,8 @@ const projectGroups = [
   .featured-image-button {
     display: block;
     width: 100%;
-    height: 100%;
     padding: 0;
+    overflow: hidden;
     cursor: zoom-in;
   }
 
@@ -429,8 +411,9 @@ const projectGroups = [
 
   .featured-image img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 21 / 9;
     object-fit: cover;
+    object-position: top;
     transition: transform 0.4s var(--ease);
   }
 
@@ -439,58 +422,65 @@ const projectGroups = [
   }
 
   .featured-content {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl) var(--space-2xl);
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+  .featured-head {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: flex-start;
     gap: var(--space-lg);
-    padding: var(--space-xl);
   }
 
   .featured-title {
-    font-size: var(--text-2xl);
-    margin-bottom: var(--space-sm);
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
 
   .featured-description {
-    font-size: var(--text-base);
-    line-height: 1.65;
+    font-size: var(--text-lg);
+    line-height: 1.6;
   }
 
   .featured-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: var(--space-lg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--color-border-strong);
+    border-bottom: 1px solid var(--color-border);
   }
 
+  /* Label comes first in the markup for screen readers; the number shows on top. */
   .featured-stat {
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    padding: var(--space-md);
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: var(--space-lg) 0;
   }
 
   .featured-stat + .featured-stat {
+    padding-left: var(--space-lg);
     border-left: 1px solid var(--color-border);
   }
 
   .featured-stat-value {
-    font-size: var(--text-2xl);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1;
     letter-spacing: -0.02em;
     color: var(--color-text-primary);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   .featured-stat-label {
-    font-size: var(--text-xs);
-    color: var(--color-text-secondary);
-  }
-
-  .featured-btn {
-    align-self: flex-start;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
   }
 
   .kaizen-areas {
@@ -620,6 +610,10 @@ const projectGroups = [
   }
 
   @media (max-width: 900px) {
+    .featured-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .kaizen-areas {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -630,8 +624,13 @@ const projectGroups = [
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .featured-image-button:hover img {
+      transform: none;
+    }
+  }
+
   @media (max-width: 640px) {
-    .featured-content,
     .kaizen-area {
       padding: var(--space-md) 1.125rem;
     }
@@ -644,8 +643,20 @@ const projectGroups = [
       padding: 0 1.125rem;
     }
 
+    .featured-content {
+      padding: var(--space-lg) 1.125rem;
+    }
+
+    .featured-image img {
+      aspect-ratio: 16 / 10;
+    }
+
     .featured-stat-value {
-      font-size: var(--text-xl);
+      font-size: 1.875rem;
+    }
+
+    .featured-stat + .featured-stat {
+      padding-left: var(--space-md);
     }
   }
 </style>
