@@ -151,6 +151,24 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
   (window as any).onTurnstileExpired = () => {
     turnstileToken = null;
   };
+
+  // Re-render the widget in the new theme when the site theme is toggled.
+  // The old token belongs to the removed widget, so it is cleared.
+  new MutationObserver(() => {
+    const turnstile = (window as any).turnstile;
+    const widget = document.querySelector<HTMLElement>('.cf-turnstile');
+    const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    if (!turnstile || !widget || widget.dataset.theme === theme) return;
+    widget.dataset.theme = theme;
+    turnstileToken = null;
+    turnstile.remove(widget);
+    turnstile.render(widget, {
+      sitekey: widget.dataset.sitekey,
+      theme,
+      callback: (window as any).onTurnstileSuccess,
+      'expired-callback': (window as any).onTurnstileExpired,
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   
   // Form handling
   const form = document.getElementById('contact-form') as HTMLFormElement;
