@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BlogHeader from '../components/BlogHeader.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout
@@ -9,7 +11,11 @@ import Layout from '../layouts/Layout.astro';
   alternates={false}
   noindex={true}
 >
-  <main class="notfound">
+  <div class="container">
+    <BlogHeader />
+  </div>
+
+  <main class="container notfound">
     <p class="notfound-code">404</p>
     <h1 class="notfound-title">Page not found</h1>
     <p class="notfound-text">That page doesn't exist, or it has moved.</p>
@@ -18,44 +24,44 @@ import Layout from '../layouts/Layout.astro';
       <a href="/" class="btn btn-primary">Go to homepage</a>
     </div>
   </main>
+
+  <Footer lang="en" />
 </Layout>
 
 <style>
   .notfound {
-    min-height: 100vh;
+    min-height: calc(100vh - var(--nav-height) - 6rem);
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: var(--space-3xl) var(--space-lg);
+    align-items: flex-start;
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
   }
 
   .notfound-code {
     font-family: var(--font-mono);
-    font-size: clamp(3.5rem, 12vw, 6rem);
+    font-size: var(--text-sm);
     font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--color-text-muted);
-    margin: 0;
+    color: var(--color-accent);
   }
 
   .notfound-title {
+    align-self: stretch;
     margin-top: var(--space-md);
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    line-height: 1;
   }
 
   .notfound-text {
-    margin-top: var(--space-sm);
+    margin-top: var(--space-lg);
     max-width: 28rem;
+    font-size: var(--text-lg);
   }
 
   .notfound-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-md);
     margin-top: var(--space-xl);
   }
 </style>

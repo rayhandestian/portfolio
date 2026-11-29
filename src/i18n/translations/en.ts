@@ -10,7 +10,7 @@ export const en = {
   },
   hero: {
     name: "Rayhan Destian",
-    tagline: "Full-Stack Developer · Game Server Founder · Security Researcher",
+    tagline: "Full-Stack Developer · Game Server Founder · Security Researcher · Privacy Engineer",
     description: "Founder and sole developer of Kaizen Network, an Indonesian Minecraft server network running since 2022. I build and operate live web and game systems.",
     cta_contact: "Contact me",
     cta_github: "GitHub",
@@ -23,6 +23,8 @@ export const en = {
     count: "{n} projects",
     lightbox_zoom: "Zoom in or out",
     lightbox_close: "Close",
+    lightbox_prev: "Previous image",
+    lightbox_next: "Next image",
     visit: "Visit Website",
     source: "Source",
     image: "Image of {title}",
@@ -219,10 +221,10 @@ export const en = {
   about: {
     title: "About",
     paragraphs: [
-      "I'm the founder and sole developer of <strong>Kaizen Network</strong>, an Indonesian Minecraft server network I've run since 2022. It has grown to 100,000+ registered accounts and 150 peak concurrent players. I own the whole stack: TypeScript/Next.js applications, payment integrations, custom Java plugins, and cloud operations, from implementation to deployment.",
-      "I graduated in Computer Science from <strong>Universitas Pertamina</strong> (Indonesia) in August 2026. My thesis implemented privacy features for online game platforms based on UU PDP.",
-      "I also founded <strong>Packvertise</strong>, an ad-on-packaging startup that reached the top 7 of 31 teams at UPER CASE IB 2025.",
-      "On the side, I do security research, with seven Microsoft-credited vulnerability finds in Visual Studio Code, Windows PowerShell, and .NET. I also explore AI/ML and dabble in IoT."
+      "I'm the founder and <strong>sole developer</strong> of Kaizen Network, an Indonesian Minecraft server network I've run since 2022. It has grown to <strong>100,000+ registered accounts and 150 peak concurrent players</strong>. I own the whole stack: TypeScript/Next.js applications, payment integrations, custom Java plugins, and cloud operations, from implementation to deployment.",
+      "I graduated in <strong>Computer Science</strong> from Universitas Pertamina (Indonesia) in August 2026. My thesis implemented <strong>privacy features for online game platforms based on UU PDP</strong>.",
+      "I also founded Packvertise, an ad-on-packaging startup that reached the <strong>top 7 of 31 teams</strong> at UPER CASE IB 2025.",
+      "On the side, I do security research, with <strong>seven Microsoft-credited vulnerability finds</strong> in Visual Studio Code, Windows PowerShell, and .NET. I also explore AI/ML and dabble in IoT."
     ]
   },
   contact: {

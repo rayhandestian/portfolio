@@ -52,13 +52,13 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
     </main>
   </div>
 
-  <Footer lang="en" />
+  <Footer lang="en" narrow />
 </Layout>
 
 <style>
   .blog-shell {
     width: 100%;
-    max-width: 50rem;
+    max-width: 46rem;
     margin: 0 auto;
     padding: 0 var(--space-lg);
   }
@@ -68,11 +68,8 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
   }
 
   .post-title {
-    font-family: var(--font-serif);
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    line-height: 1.08;
   }
 
   .post-meta {
@@ -80,8 +77,17 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
     flex-wrap: wrap;
     gap: var(--space-sm);
     margin-top: var(--space-md);
-    font-size: 0.875rem;
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
+  }
+
+  /* The second content line hides the symbol from screen readers; browsers without alt text keep the first. */
+  .post-meta time::before {
+    content: "\00B7";
+    content: "\00B7" / "";
+    margin-right: var(--space-sm);
   }
 
   .post-meta time {
@@ -90,8 +96,7 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
 
   .prose {
     margin-top: var(--space-xl);
-    font-family: var(--font-serif);
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     line-height: 1.75;
     color: var(--color-text-primary);
   }
@@ -154,8 +159,11 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
   .prose :global(pre) {
     margin: 1.6em 0;
     padding: var(--space-md);
+    background: var(--color-bg-secondary);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    line-height: 1.6;
     overflow-x: auto;
   }
 
@@ -192,15 +200,32 @@ const publishedOn = new Intl.DateTimeFormat('en-GB', {
   }
 
   .post-back {
-    display: inline-block;
+    display: inline-flex;
+    gap: 0.35rem;
     margin-top: var(--space-2xl);
-    font-size: 0.9375rem;
+    font-size: var(--text-base);
+    font-weight: 500;
     color: var(--color-text-secondary);
   }
 
-  @media (max-width: 600px) {
+  .post-back::before {
+    content: "\2190";
+    content: "\2190" / "";
+  }
+
+  /* 640px matches .container, which the footer uses. */
+  @media (max-width: 640px) {
+    .blog-shell {
+      padding: 0 1.25rem;
+    }
+
     .prose {
-      font-size: 1.0625rem;
+      font-size: 1rem;
+    }
+
+    .prose :global(table) {
+      display: block;
+      overflow-x: auto;
     }
   }
 </style>

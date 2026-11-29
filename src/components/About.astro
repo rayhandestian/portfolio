@@ -22,15 +22,29 @@ const t = useTranslations(lang);
 
 <style>
   .about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: left;
+    max-width: 56rem;
+    margin-top: var(--space-lg);
   }
 
   .about-content p {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     color: var(--color-text-secondary);
-    line-height: 1.7;
-    margin-bottom: var(--space-md);
+    line-height: 1.75;
+  }
+
+  .about-content p + p {
+    margin-top: var(--space-md);
+  }
+
+  .about-content :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .about-content :global(strong) {
+    color: var(--color-text-primary);
+    font-weight: 600;
   }
 </style>
