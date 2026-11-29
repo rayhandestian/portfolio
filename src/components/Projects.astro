@@ -299,7 +299,7 @@ const projectGroups = [
             <h3 class="project-group-title">{t(`projects.groups.${group.key}`)}</h3>
             <span class="project-group-count">{String(t('projects.count')).replace('{n}', String(group.items.length))}</span>
           </div>
-          <div>
+          <div class="project-group-list">
             {group.items.map((item, i) => (
               <ProjectRow
                 lang={lang}
@@ -381,25 +381,38 @@ const projectGroups = [
 
 <style>
   .featured-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     background: var(--color-bg-card);
     border: 1px solid var(--color-card-border);
     box-shadow: var(--shadow-card);
     border-radius: var(--radius-lg);
     overflow: hidden;
     margin-bottom: var(--space-lg);
-    text-align: left;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  
-  .featured-group:hover {
-    box-shadow: var(--shadow-subtle);
-    border-color: var(--color-accent);
+
+  @media (min-width: 900px) {
+    .featured-group {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "image content"
+        "areas areas";
+    }
+
+    .featured-image { grid-area: image; }
+    .featured-content { grid-area: content; }
+    .kaizen-areas { grid-area: areas; }
+
+    .featured-image {
+      border-right: 1px solid var(--color-border);
+    }
   }
 
   .featured-image {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .featured-image-button {
@@ -411,14 +424,139 @@ const projectGroups = [
   }
 
   .featured-image-button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 
   .featured-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .featured-image-button:hover img {
+    transform: scale(1.015);
+  }
+
+  .featured-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+  }
+
+  .featured-title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .featured-description {
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+
+  .featured-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .featured-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: var(--space-md);
+  }
+
+  .featured-stat + .featured-stat {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .featured-stat-value {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .featured-stat-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .featured-btn {
+    align-self: flex-start;
+  }
+
+  .kaizen-areas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+  }
+
+  .kaizen-area {
+    padding: var(--space-lg) var(--space-xl);
+  }
+
+  .kaizen-area + .kaizen-area {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .kaizen-area-title {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-xs);
+  }
+
+  .kaizen-area-description {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .kaizen-area-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+  }
+
+  .project-groups {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .project-group {
+    overflow: hidden;
+  }
+
+  .project-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+  }
+
+  .project-group-title {
+    font-size: var(--text-md);
+  }
+
+  .project-group-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .project-group-list {
+    padding: 0 var(--space-lg);
   }
 
   .lightbox {
@@ -440,7 +578,7 @@ const projectGroups = [
 
   /* A literal colour: older browsers do not pass :root variables to ::backdrop. */
   .lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(9, 9, 11, 0.88);
   }
 
   /* margin: auto centres the image but still lets every edge scroll into view when zoomed. */
@@ -453,7 +591,6 @@ const projectGroups = [
   }
 
   .lightbox-image:focus-visible {
-    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
 
@@ -473,144 +610,13 @@ const projectGroups = [
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(24, 24, 27, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #fff;
-  }
-
-  .lightbox-close:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
   }
 
   :global(html:has(.lightbox[open])) {
     overflow: hidden;
-  }
-
-
-  .featured-content {
-    padding: var(--space-xl);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  @media (min-width: 768px) {
-    .featured-content {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--space-xl);
-    }
-  }
-
-  .featured-text {
-    max-width: 700px;
-  }
-
-  .featured-title {
-    font-size: 1.75rem;
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-sm);
-    font-weight: 600;
-  }
-
-  .featured-description {
-    font-size: 1rem;
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-  }
-
-  .featured-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-lg) var(--space-xl);
-    margin-top: var(--space-lg);
-  }
-
-  .featured-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .featured-stat-value {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    line-height: 1.2;
-  }
-
-  .featured-stat-label {
-    font-size: 0.8rem;
-    color: var(--color-text-secondary);
-  }
-
-  .featured-btn {
-    flex-shrink: 0;
-  }
-
-  .kaizen-areas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--color-border);
-  }
-
-  .kaizen-area {
-    padding: var(--space-lg) var(--space-xl);
-  }
-
-  .kaizen-area + .kaizen-area {
-    border-left: 1px solid var(--color-border);
-  }
-
-  .kaizen-area-title {
-    font-size: 1rem;
-    color: var(--color-text-primary);
-    margin-bottom: var(--space-xs);
-  }
-
-  .kaizen-area-description {
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-
-  .kaizen-area-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-    margin-top: var(--space-md);
-  }
-
-  .project-groups {
-    display: grid;
-    gap: var(--space-lg);
-    text-align: left;
-  }
-
-  .project-group {
-    padding: var(--space-lg);
-  }
-
-  .project-group-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-md);
-  }
-
-  .project-group-title {
-    font-size: 1.1rem;
-  }
-
-  .project-group-count {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.75rem;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--color-accent);
-    color: var(--color-accent);
-    border-radius: var(--radius-sm);
-    white-space: nowrap;
   }
 
   @media (max-width: 900px) {
@@ -624,17 +630,22 @@ const projectGroups = [
     }
   }
 
-  @media (max-width: 768px) {
-    .featured-content {
-      padding: var(--space-md);
-    }
-
+  @media (max-width: 640px) {
+    .featured-content,
     .kaizen-area {
-      padding: var(--space-md);
+      padding: var(--space-md) 1.125rem;
     }
 
-    .project-group {
-      padding: var(--space-md);
+    .project-group-head {
+      padding: var(--space-sm) 1.125rem;
+    }
+
+    .project-group-list {
+      padding: 0 1.125rem;
+    }
+
+    .featured-stat-value {
+      font-size: var(--text-xl);
     }
   }
 </style>

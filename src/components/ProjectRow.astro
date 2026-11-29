@@ -82,7 +82,7 @@ const t = useTranslations(lang);
 </details>
 
 <style>
-  .project {
+  .project + .project {
     border-top: 1px solid var(--color-border);
   }
 
@@ -92,24 +92,17 @@ const t = useTranslations(lang);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
-    padding: 0.8rem 0.5rem;
-    margin: 0 -0.5rem;
-    border-radius: var(--radius-md);
+    padding: 0.95rem 0;
     cursor: pointer;
-    transition: background-color 0.2s ease;
   }
 
   .project-summary::-webkit-details-marker {
     display: none;
   }
 
-  .project-summary:hover {
-    background: var(--color-accent-soft);
-  }
-
   .project-summary:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   .project-heading {
@@ -120,24 +113,34 @@ const t = useTranslations(lang);
   }
 
   .project-title {
-    font-size: 1rem;
+    font-size: var(--text-base);
     font-weight: 600;
     color: var(--color-text-primary);
+    transition: color 0.15s ease;
   }
 
   .project-tagline {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--color-text-secondary);
+  }
+
+  .project-summary:hover .project-title {
+    color: var(--color-accent);
   }
 
   .project-chevron {
     flex-shrink: 0;
+    box-sizing: content-box;
+    padding: 0.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
     color: var(--color-text-secondary);
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform 0.2s var(--ease), color 0.15s ease, border-color 0.15s ease;
   }
 
   .project-summary:hover .project-chevron {
-    color: var(--color-accent);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
   }
 
   .project[open] .project-chevron {
@@ -146,20 +149,25 @@ const t = useTranslations(lang);
 
   .project-body {
     display: grid;
-    gap: var(--space-md);
-    padding: var(--space-xs) 0 var(--space-lg);
+    gap: var(--space-lg);
+    padding: 0 0 var(--space-lg);
+  }
+
+  .project[open] .project-body {
+    animation: fadeIn 0.3s var(--ease);
   }
 
   @media (min-width: 760px) {
     .project-body.has-image {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
       align-items: start;
     }
   }
 
   .project-description {
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: var(--text-base);
+    line-height: 1.65;
+    max-width: 62ch;
   }
 
   .project-stack {
@@ -172,7 +180,7 @@ const t = useTranslations(lang);
   .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
     margin-top: var(--space-md);
   }
 
@@ -184,28 +192,18 @@ const t = useTranslations(lang);
     cursor: zoom-in;
   }
 
-  .project-image-button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-
   .project-image {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
-    transition: border-color 0.2s ease;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .project-image-button:hover .project-image {
-    border-color: var(--color-accent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .project-summary,
-    .project-chevron {
-      transition: none;
-    }
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-subtle);
   }
 </style>

@@ -49,7 +49,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 <style>
   .blog-shell {
     width: 100%;
-    max-width: 50rem;
+    max-width: 46rem;
     margin: 0 auto;
     padding: 0 var(--space-lg);
   }
@@ -59,8 +59,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   }
 
   .blog-title {
-    font-size: 2rem;
-    letter-spacing: -0.01em;
+    font-size: var(--text-3xl);
   }
 
   .post-list {
@@ -69,34 +68,35 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: var(--space-xs);
   }
 
   .post-date {
     display: block;
-    font-size: 0.8125rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
     color: var(--color-text-muted);
   }
 
   .post-heading {
     margin-top: var(--space-xs);
-    font-family: var(--font-serif);
-    font-size: 1.5rem;
+    font-size: var(--text-xl);
     font-weight: 600;
-    letter-spacing: -0.005em;
-    transition: color 0.2s ease;
+    transition: color 0.15s ease;
   }
 
   .post-link {
     display: block;
     padding: var(--space-md);
     margin: 0 calc(var(--space-md) * -1);
+    border: 1px solid transparent;
     border-radius: var(--radius-lg);
-    transition: background-color 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
 
   .post-link:hover {
-    background: var(--color-bg-secondary);
+    background: var(--color-bg-elevated);
+    border-color: var(--color-border);
   }
 
   .post-link:hover .post-heading {
@@ -110,6 +110,12 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 
   .post-summary {
     margin-top: var(--space-xs);
-    font-size: 1rem;
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 640px) {
+    .blog-shell {
+      padding: 0 1.25rem;
+    }
   }
 </style>

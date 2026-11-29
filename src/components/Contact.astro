@@ -17,18 +17,23 @@ const t = useTranslations(lang);
 const prompts: { label: string; starter: string }[] = t('contact.prompts');
 ---
 
-<section class="contact-section" id="contact">
+<section class="section contact-section" id="contact">
   <div class="container">
-    <h2 class="section-title">{t('contact.title')}</h2>
-    <p class="section-subtitle">{t('contact.subtitle')}</p>
-
-    <div class="contact-form-wrapper">
+    <div class="contact-card card">
+      <div class="contact-intro">
+      <h2 class="section-title">{t('contact.title')}</h2>
+      <p class="section-subtitle">{t('contact.subtitle')}</p>
       <div class="contact-prompts" role="group" aria-label={t('contact.subtitle')}>
         {prompts.map((p) => (
           <button type="button" class="prompt-pill" data-starter={p.starter} aria-pressed="false">
             {p.label}
           </button>
         ))}
+      </div>
+
+      <p class="contact-email-note">
+        {t('contact.email_note')} <a href="mailto:rayhan@rayhan.ch">rayhan@rayhan.ch</a>
+      </p>
       </div>
 
       <form 
@@ -90,6 +95,10 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
             data-callback="onTurnstileSuccess"
             data-expired-callback="onTurnstileExpired"
           ></div>
+          <script is:inline>
+            // Match the widget to the site theme before Turnstile renders it.
+            document.currentScript.previousElementSibling.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+          </script>
           
           <button type="submit" class="btn btn-primary submit-btn">
           <span class="btn-text">{t('contact.form.submit')}</span>
@@ -121,10 +130,6 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
           </div>
         </div>
       </form>
-
-      <p class="contact-email-note">
-        {t('contact.email_note')} <a href="mailto:rayhan@rayhan.ch">rayhan@rayhan.ch</a>
-      </p>
     </div>
   </div>
 </section>
@@ -307,46 +312,49 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
 
 <style>
   .contact-section {
-    padding: var(--space-2xl) 0;
-    text-align: center;
+    padding-bottom: var(--space-3xl);
   }
 
-  .contact-form-wrapper {
-    max-width: 520px;
-    margin: var(--space-lg) auto 0;
+  .contact-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    overflow: hidden;
+  }
+
+  .contact-intro {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xl);
+    background: var(--color-bg-elevated);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .contact-intro .section-subtitle {
+    font-size: var(--text-md);
+    margin-bottom: var(--space-lg);
   }
 
   .contact-prompts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
+    gap: var(--space-xs);
   }
 
   .prompt-pill {
-    padding: 0.5rem 0.95rem;
+    padding: 0.45rem 0.8rem;
     background: var(--color-bg-card);
-    border: 1px solid var(--color-card-border);
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-strong);
     border-radius: 999px;
     color: var(--color-text-secondary);
-    font-family: inherit;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     line-height: 1.2;
-    cursor: pointer;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
   }
 
   .prompt-pill:hover {
     color: var(--color-text-primary);
     border-color: var(--color-text-muted);
-  }
-
-  .prompt-pill:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
   }
 
   .prompt-pill.active {
@@ -355,33 +363,31 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
     background: var(--color-accent-soft);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .prompt-pill {
-      transition: none;
-    }
+  .contact-email-note {
+    margin-top: auto;
+    padding-top: var(--space-xl);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .contact-email-note a {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .contact-email-note a:hover {
+    text-decoration-color: currentColor;
   }
 
   .contact-form {
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-  }
-
-  .contact-email-note {
-    margin-top: var(--space-lg);
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-  }
-
-  .contact-email-note a {
-    color: var(--color-text-secondary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease;
-  }
-
-  .contact-email-note a:hover {
-    color: var(--color-accent);
+    padding: var(--space-xl);
   }
 
   .form-row {
@@ -393,26 +399,26 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    text-align: left;
+    gap: 0.4rem;
   }
 
   .form-group label {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     font-weight: 500;
-    color: var(--color-text-secondary);
+    color: var(--color-text-primary);
   }
 
   .form-group input,
   .form-group textarea {
-    padding: 0.625rem 0.875rem;
-    background: var(--color-bg-secondary);
-    border: 1px solid var(--color-border);
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     color: var(--color-text-primary);
     font-family: inherit;
-    font-size: 0.95rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-size: var(--text-md);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
   .form-group input::placeholder,
@@ -420,20 +426,26 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
     color: var(--color-text-muted);
   }
 
+  .form-group input:hover,
+  .form-group textarea:hover {
+    border-color: var(--color-text-muted);
+  }
+
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 2px var(--color-accent-soft);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
   }
 
   .form-group textarea {
     resize: vertical;
-    min-height: 100px;
+    min-height: 8rem;
   }
 
   .form-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
@@ -441,8 +453,8 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
   }
 
   .submit-btn {
-    padding: 0.625rem 1.5rem;
-    font-size: 0.95rem;
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
   }
 
   .submit-btn .btn-loading {
@@ -476,7 +488,6 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
 
   .form-status {
     display: none;
-    margin-top: var(--space-md);
   }
 
   .form-status.visible {
@@ -488,42 +499,83 @@ const prompts: { label: string; starter: string }[] = t('contact.prompts');
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    padding: var(--space-md);
+    padding: 0.75rem var(--space-md);
     border-radius: var(--radius-md);
-    font-size: 0.9rem;
+    font-size: var(--text-base);
+  }
+
+  .status-success svg,
+  .status-error svg {
+    flex-shrink: 0;
   }
 
   .status-success {
-    background: rgba(34, 197, 94, 0.1);
-    color: #22c55e;
-    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: var(--color-success-soft);
+    color: var(--color-success);
+    border: 1px solid color-mix(in srgb, var(--color-success) 30%, transparent);
   }
 
   .status-error {
-    background: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: var(--color-error-soft);
+    color: var(--color-error);
+    border: 1px solid color-mix(in srgb, var(--color-error) 30%, transparent);
   }
 
-  /* Dark theme Turnstile styling */
   .cf-turnstile {
     margin: 0;
   }
 
+  @media (max-width: 900px) {
+    .contact-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-intro {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  /* On phones the card frame goes away so the 300px Turnstile widget fits at 360px. */
   @media (max-width: 640px) {
+    .contact-section {
+      padding-bottom: var(--space-2xl);
+    }
+
+    .contact-card {
+      background: none;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .contact-intro,
+    .contact-form {
+      padding: 0;
+      background: none;
+    }
+
+    .contact-intro {
+      border-bottom: none;
+      margin-bottom: var(--space-xl);
+    }
+
+    .contact-email-note {
+      padding-top: var(--space-lg);
+    }
+
     .form-row {
       grid-template-columns: 1fr;
     }
-    
+
     .form-actions {
       flex-direction: column;
-      align-items: center;
-      gap: var(--space-md);
+      align-items: stretch;
     }
-    
+
     .submit-btn {
       width: 100%;
-      justify-content: center;
     }
   }
 </style>
