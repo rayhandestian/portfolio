@@ -23,6 +23,8 @@ export const id = {
         count: "{n} proyek",
         lightbox_zoom: "Perbesar atau perkecil",
         lightbox_close: "Tutup",
+        lightbox_prev: "Gambar sebelumnya",
+        lightbox_next: "Gambar berikutnya",
         visit: "Kunjungi Situs",
         source: "Kode Sumber",
         image: "Gambar {title}",

@@ -23,6 +23,8 @@ export const en = {
     count: "{n} projects",
     lightbox_zoom: "Zoom in or out",
     lightbox_close: "Close",
+    lightbox_prev: "Previous image",
+    lightbox_next: "Next image",
     visit: "Visit Website",
     source: "Source",
     image: "Image of {title}",

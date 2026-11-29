@@ -1,4 +1,5 @@
 ---
+import Carousel from './Carousel.astro';
 import ProjectRow from './ProjectRow.astro';
 import { useTranslations } from '../i18n/utils';
 
@@ -77,6 +78,14 @@ const featuredStats = [
   { value: "100,000+", label: t('projects.featured.stats.accounts') },
 ];
 
+const featuredImages = [
+  "/images/projects/kaizenmc-website-1920-1080.webp",
+  "/images/projects/kaizenmc-store-1920-1080.webp",
+  "/images/projects/kaizenmc-ingame-1920-1080.webp",
+  "/images/projects/kaizenmc-wrapped-1920-1080.webp",
+];
+const featuredAlt = String(t('projects.image')).replace('{title}', t('projects.featured.title'));
+
 // Each item's title, tagline and description come from projects.list.<key> in the translations.
 const projectGroups = [
   {
@@ -94,7 +103,12 @@ const projectGroups = [
           { name: "BullMQ", icon: null },
         ],
         link: "https://minecraftserver.id/",
-        image: "/images/projects/minecraftserver-id-1920-1080.webp",
+        images: [
+          "/images/projects/minecraftserver-id-1920-1080.webp",
+          "/images/projects/minecraftserver-id-server-1920-1080.webp",
+          "/images/projects/minecraftserver-id-stats-1920-1080.webp",
+          "/images/projects/minecraftserver-id-banner-1920-1080.webp",
+        ],
       },
       {
         key: "thesis",
@@ -116,7 +130,7 @@ const projectGroups = [
           { name: "TypeScript", icon: icons["TypeScript"] },
         ],
         link: "https://kaizenmc.id/blog/server-minecraft-indonesia-terbaik",
-        image: "/images/projects/top-mc-servers-1920-1080.webp",
+        images: ["/images/projects/top-mc-servers-1920-1080.webp"],
       },
       {
         key: "packvertise",
@@ -127,7 +141,7 @@ const projectGroups = [
           { name: "Tailwind CSS", icon: icons["Tailwind CSS"] },
         ],
         link: "https://packvertise.id/",
-        image: "/images/projects/packvertise-1920-1080.webp",
+        images: ["/images/projects/packvertise-1920-1080.webp"],
         extraLinks: [
           { href: "https://perpustakaan.universitaspertamina.ac.id/xmlui/handle/123456789/16487", label: t('projects.list.packvertise.link_report') },
         ],
@@ -142,7 +156,7 @@ const projectGroups = [
         ],
         link: "https://uper.li/",
         github: "https://github.com/rayhandestian/uper-li",
-        image: "/images/projects/uper-li-1920-1080.webp",
+        images: ["/images/projects/uper-li-1920-1080.webp"],
       },
       {
         key: "cloudshort",
@@ -153,7 +167,7 @@ const projectGroups = [
           { name: "TypeScript", icon: icons["TypeScript"] },
         ],
         github: "https://github.com/rayhandestian/cloudshort",
-        image: "/images/projects/cloudshort-1920-1080.webp",
+        images: ["/images/projects/cloudshort-1920-1080.webp"],
       },
     ],
   },
@@ -168,7 +182,7 @@ const projectGroups = [
           { name: "BungeeCord", icon: null },
         ],
         link: "https://kaizenmc.id/software/nexusshout",
-        image: "/images/projects/nexusshout-1920-1080.webp",
+        images: ["/images/projects/nexusshout-1920-1080.webp"],
       },
       {
         key: "consentgate",
@@ -180,7 +194,7 @@ const projectGroups = [
         ],
         link: "https://kaizenmc.id/software/consentgate",
         github: "https://github.com/kaizen-network/ConsentGate",
-        image: "/images/projects/consentgate-1920-1080.webp",
+        images: ["/images/projects/consentgate-1920-1080.webp"],
       },
       {
         key: "origingate",
@@ -192,7 +206,7 @@ const projectGroups = [
         ],
         link: "https://kaizenmc.id/software/origingate",
         github: "https://github.com/kaizen-network/OriginGate",
-        image: "/images/projects/origingate-1920-1080.webp",
+        images: ["/images/projects/origingate-1920-1080.webp"],
       },
     ],
   },
@@ -208,7 +222,7 @@ const projectGroups = [
           { name: "Next.js", icon: icons["Next.js"] },
         ],
         link: "https://kaizenmc.id/sparky",
-        image: "/images/projects/sparky-1920-1080.webp",
+        images: ["/images/projects/sparky-1920-1080.webp"],
       },
       {
         key: "quickbites",
@@ -217,7 +231,7 @@ const projectGroups = [
           { name: "Firebase", icon: icons["Firebase"] },
         ],
         github: "https://github.com/rayhandestian/quickbites",
-        image: "/images/projects/quickbites-1920-1080.webp",
+        images: ["/images/projects/quickbites-1920-1080.webp"],
       },
       {
         key: "water_tank",
@@ -249,9 +263,7 @@ const projectGroups = [
     
     <article class="featured-group">
       <div class="featured-image">
-        <button type="button" class="featured-image-button" aria-haspopup="dialog" data-lightbox="/images/projects/kaizenmc-website-1920-1080.webp">
-          <img src="/images/projects/kaizenmc-website-1920-1080.webp" alt={String(t('projects.image')).replace('{title}', t('projects.featured.title'))} width="1920" height="1080" loading="lazy" />
-        </button>
+        <Carousel lang={lang} images={featuredImages} alt={featuredAlt} group="featured" />
       </div>
       <div class="featured-content">
         <div class="featured-head">
@@ -311,7 +323,7 @@ const projectGroups = [
                 stack={item.stack}
                 link={item.link}
                 github={item.github}
-                image={item.image}
+                images={item.images}
                 extraLinks={item.extraLinks}
                 open={i === 0}
               />
@@ -330,6 +342,12 @@ const projectGroups = [
       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </form>
+  <button type="button" class="lightbox-nav lightbox-prev" aria-label={t('projects.lightbox_prev')}>
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button type="button" class="lightbox-nav lightbox-next" aria-label={t('projects.lightbox_next')}>
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
   <img class="lightbox-image" alt="" tabindex="0" role="button" aria-label={t('projects.lightbox_zoom')} />
 </dialog>
 
@@ -337,13 +355,46 @@ const projectGroups = [
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
   const image = dialog.querySelector<HTMLImageElement>('.lightbox-image')!;
 
+  // Images that share data-lightbox-group can be stepped through; others open alone.
+  let items: HTMLElement[] = [];
+  let index = 0;
+
+  function show(i: number) {
+    index = (i + items.length) % items.length;
+    dialog.classList.remove('zoomed');
+    image.style.width = '';
+    image.src = items[index].dataset.lightbox!;
+    image.alt = items[index].querySelector('img')?.alt ?? '';
+    dialog.setAttribute('aria-label', image.alt);
+  }
+
   document.addEventListener('click', (event) => {
     const trigger = (event.target as Element).closest<HTMLElement>('[data-lightbox]');
     if (!trigger) return;
-    image.src = trigger.dataset.lightbox!;
-    image.alt = trigger.querySelector('img')?.alt ?? '';
-    dialog.setAttribute('aria-label', image.alt);
+    const group = trigger.dataset.lightboxGroup;
+    items = group ? [...document.querySelectorAll<HTMLElement>(`[data-lightbox-group="${CSS.escape(group)}"]`)] : [trigger];
+    dialog.classList.toggle('has-nav', items.length > 1);
+    show(items.indexOf(trigger));
     dialog.showModal();
+  });
+
+  dialog.querySelector('.lightbox-prev')!.addEventListener('click', () => show(index - 1));
+  dialog.querySelector('.lightbox-next')!.addEventListener('click', () => show(index + 1));
+
+  // Arrow keys and horizontal swipes step through the group; when zoomed they pan the image instead.
+  const canStep = () => items.length > 1 && !dialog.classList.contains('zoomed');
+
+  dialog.addEventListener('keydown', (event) => {
+    if (!canStep()) return;
+    if (event.key === 'ArrowLeft') show(index - 1);
+    else if (event.key === 'ArrowRight') show(index + 1);
+  });
+
+  let touchStartX = 0;
+  dialog.addEventListener('touchstart', (event) => { touchStartX = event.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener('touchend', (event) => {
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    if (canStep() && Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
   });
 
   dialog.addEventListener('click', (event) => {
@@ -395,29 +446,6 @@ const projectGroups = [
   .featured-image {
     background: var(--color-bg-secondary);
     border-bottom: 1px solid var(--color-border);
-  }
-
-  .featured-image-button {
-    display: block;
-    width: 100%;
-    padding: 0;
-    overflow: hidden;
-    cursor: zoom-in;
-  }
-
-  .featured-image-button:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .featured-image img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    transition: transform 0.4s var(--ease);
-  }
-
-  .featured-image-button:hover img {
-    transform: scale(1.015);
   }
 
   .featured-content {
@@ -604,6 +632,32 @@ const projectGroups = [
     color: #fff;
   }
 
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    border-radius: 50%;
+    background: rgba(24, 24, 27, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .lightbox.has-nav .lightbox-nav {
+    display: grid;
+  }
+
+  .lightbox-prev {
+    left: var(--space-md);
+  }
+
+  .lightbox-next {
+    right: var(--space-md);
+  }
+
   :global(html:has(.lightbox[open])) {
     overflow: hidden;
   }
@@ -620,12 +674,6 @@ const projectGroups = [
     .kaizen-area + .kaizen-area {
       border-left: none;
       border-top: 1px solid var(--color-border);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .featured-image-button:hover img {
-      transform: none;
     }
   }
 

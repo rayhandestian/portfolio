@@ -1,0 +1,135 @@
+---
+// Carousel.astro - Project images in a swipeable row with arrow buttons.
+// Each slide opens the shared lightbox in Projects.astro, which steps through the same group.
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: 'en' | 'id';
+  images: string[];
+  alt: string;
+  /** Lightbox group name, unique per project. */
+  group: string;
+}
+
+const { lang, images, alt, group } = Astro.props;
+const t = useTranslations(lang);
+const altFor = (i: number) => (images.length > 1 ? `${alt} (${i + 1}/${images.length})` : alt);
+---
+
+<div class="carousel">
+  <!-- data-lenis-prevent-wheel: let trackpad swipes scroll the slides instead of the page. -->
+  <div class="carousel-track" data-lenis-prevent-wheel>
+    {images.map((src, i) => (
+      <button type="button" class="carousel-slide" aria-haspopup="dialog" data-lightbox={src} data-lightbox-group={group}>
+        <img src={src} alt={altFor(i)} width="1920" height="1080" loading="lazy" />
+      </button>
+    ))}
+  </div>
+  {images.length > 1 && (
+    <>
+      <button type="button" class="carousel-arrow carousel-prev" aria-label={t('projects.lightbox_prev')}>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="carousel-arrow carousel-next" aria-label={t('projects.lightbox_next')}>
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </>
+  )}
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Arrows move one slide and wrap around at either end; swiping is native scroll snapping.
+  document.querySelectorAll<HTMLElement>('.carousel').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('.carousel-track')!;
+    const go = (step: number) => {
+      const count = track.children.length;
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (current + step + count) % count;
+      track.scrollTo({ left: next * track.clientWidth, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+    carousel.querySelector('.carousel-prev')?.addEventListener('click', () => go(-1));
+    carousel.querySelector('.carousel-next')?.addEventListener('click', () => go(1));
+  });
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    padding: 0;
+    scroll-snap-align: start;
+    cursor: zoom-in;
+  }
+
+  .carousel-slide:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .carousel-slide img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgba(24, 24, 27, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: background-color 0.15s ease;
+  }
+
+  .carousel-arrow:hover {
+    background: rgba(24, 24, 27, 0.92);
+  }
+
+  .carousel-prev {
+    left: var(--space-sm);
+  }
+
+  .carousel-next {
+    right: var(--space-sm);
+  }
+
+  /* Small carousels (project rows, phones): smaller arrows that cover less of the image. */
+  @container (max-width: 480px) {
+    .carousel-arrow {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .carousel-prev {
+      left: var(--space-xs);
+    }
+
+    .carousel-next {
+      right: var(--space-xs);
+    }
+  }
+</style>
