@@ -3,21 +3,25 @@ import { useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: 'en' | 'id';
+  /** Match the 46rem blog column instead of the full page container. */
+  narrow?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, narrow = false } = Astro.props;
 const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container footer-inner">
+  <div class:list={['container footer-inner', { narrow }]}>
     <p class="footer-text">{t('footer.copyright').replace('{year}', currentYear.toString())}</p>
   </div>
 </footer>
 
 <style>
+  /* margin-top: auto keeps the footer at the bottom of short pages (body is a flex column). */
   .footer {
+    margin-top: auto;
     padding: var(--space-xl) 0;
     border-top: 1px solid var(--color-border);
     background: var(--color-bg-elevated);
@@ -27,6 +31,10 @@ const currentYear = new Date().getFullYear();
     display: flex;
     align-items: center;
     gap: var(--space-sm);
+  }
+
+  .footer-inner.narrow {
+    max-width: 46rem;
   }
 
   .footer-text {
