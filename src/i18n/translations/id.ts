@@ -10,7 +10,7 @@ export const id = {
     },
     hero: {
         name: "Rayhan Destian",
-        tagline: "Full-Stack Developer · Game Server Founder · Security Researcher",
+        tagline: "Full-Stack Developer · Game Server Founder · Security Researcher · Privacy Engineer",
         description: "Pendiri dan pengembang tunggal Kaizen Network, jaringan server Minecraft Indonesia yang berjalan sejak 2022. Saya membangun dan menjalankan aplikasi web serta sistem game.",
         cta_contact: "Hubungi saya",
         cta_github: "GitHub",
