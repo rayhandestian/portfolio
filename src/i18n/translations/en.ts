@@ -33,7 +33,7 @@ export const en = {
     },
     featured: {
       title: "Kaizen Network",
-      description: "Indonesian Minecraft Server Network, founded and run solo since 2022. Built a full-stack e-commerce website, custom Java Spigot and Velocity plugins, various Skript scripts, Discord bots, and managed cloud infrastructure.",
+      description: "Indonesian Minecraft Server Network, founded and run solo since 2022. Built a full-stack website and store, custom Java Spigot and Velocity plugins, various Skript scripts, Discord bots, and managed cloud infrastructure.",
       button: "Visit Website",
       stats: {
         players: "Peak concurrent players",
@@ -43,15 +43,15 @@ export const en = {
     kaizen: {
       game_servers: {
         title: "Game Servers",
-        description: "Orchestrated complex gameplay systems involving a mixed survival mechanics, island-based economy, custom skills, guild management, interconnected scripts, and many more.",
+        description: "Survival Mix, SkyBlock Tycoon, Creative, and Realms, playable on Java and Bedrock, with gameplay systems and seasonal events written in Skript. Also built and published the ConsentGate, OriginGate, and NexusShout plugins under Kaizen Network.",
       },
       web_platform: {
         title: "Web Platform",
-        description: "Next.js, TypeScript, and MongoDB store and website with Tripay and Midtrans payments, webhook confirmation, automated in-game fulfillment, and a JWT-authenticated admin panel. Added rate limiting and Turnstile bot protection.",
+        description: "Next.js and TypeScript website with a store (Tripay and Midtrans payments, webhook confirmation, and automated in-game delivery), Discord and Minecraft logins for players, leaderboards, support tickets, and Kaizen Network Wrapped, a shareable yearly recap for each player. Added rate limiting, Turnstile bot protection, and two-factor staff logins with passkeys or codes.",
       },
       infrastructure: {
         title: "Infrastructure",
-        description: "Deploy and operate game servers, databases, and Discord bots on Linux, Docker, and Pterodactyl, with MariaDB and Redis. Monthly uptime stays above 99.9% on HetrixTools monitoring, excluding maintenance.",
+        description: "Deploy and operate game servers, databases, and Discord bots on Linux, Docker, and Pterodactyl, with MariaDB and Redis. Overall monthly uptime monitored by HetrixTools stays above 99.9%, excluding maintenance.",
       }
     },
     list: {

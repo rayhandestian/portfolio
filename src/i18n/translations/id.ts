@@ -33,7 +33,7 @@ export const id = {
         },
         featured: {
             title: "Kaizen Network",
-            description: "Jaringan Server Minecraft Indonesia, didirikan dan dijalankan sendiri sejak 2022. Membangun situs web e-commerce full-stack, plugin Java Spigot dan Velocity kustom, berbagai skrip Skript, bot Discord, dan mengelola infrastruktur cloud.",
+            description: "Jaringan Server Minecraft Indonesia, didirikan dan dijalankan sendiri sejak 2022. Membangun situs web dan toko full-stack, plugin Java Spigot dan Velocity kustom, berbagai skrip Skript, bot Discord, dan mengelola infrastruktur cloud.",
             button: "Kunjungi Situs",
             stats: {
                 players: "Puncak pemain bersamaan",
@@ -43,15 +43,15 @@ export const id = {
         kaizen: {
             game_servers: {
                 title: "Server Game",
-                description: "Mengorkestrasi sistem gameplay yang kompleks yang melibatkan mekanik survival campuran, ekonomi berbasis pulau, skill kustom, manajemen guild, skrip yang saling terhubung, dan banyak lagi.",
+                description: "Survival Mix, SkyBlock Tycoon, Creative, dan Realms, bisa dimainkan di Java dan Bedrock, dengan sistem gameplay dan event musiman yang ditulis dengan Skript. Juga membangun dan merilis plugin ConsentGate, OriginGate, dan NexusShout di bawah Kaizen Network.",
             },
             web_platform: {
                 title: "Platform Web",
-                description: "Toko dan situs web dengan Next.js, TypeScript, dan MongoDB, pembayaran Tripay dan Midtrans, konfirmasi webhook, pengiriman pembelian otomatis ke dalam game, serta panel admin dengan autentikasi JWT. Dilengkapi pembatasan permintaan dan perlindungan bot Turnstile.",
+                description: "Situs web Next.js dan TypeScript dengan toko (pembayaran Tripay dan Midtrans, konfirmasi webhook, dan pengiriman otomatis ke dalam game), login pemain lewat Discord dan Minecraft, leaderboard, tiket bantuan, dan Kaizen Network Wrapped, rekap tahunan untuk setiap pemain yang bisa dibagikan. Dilengkapi pembatasan permintaan, perlindungan bot Turnstile, dan login dua faktor staf dengan passkey atau kode.",
             },
             infrastructure: {
                 title: "Infrastruktur",
-                description: "Menjalankan dan mengelola server game, database, dan bot Discord di Linux, Docker, dan Pterodactyl, dengan MariaDB dan Redis. Uptime bulanan tetap di atas 99,9% menurut pemantauan HetrixTools, di luar waktu pemeliharaan.",
+                description: "Menjalankan dan mengelola server game, database, dan bot Discord di Linux, Docker, dan Pterodactyl, dengan MariaDB dan Redis. Uptime bulanan keseluruhan yang dipantau HetrixTools tetap di atas 99,9%, di luar waktu pemeliharaan.",
             }
         },
         list: {
