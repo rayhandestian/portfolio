@@ -11,9 +11,9 @@ const roles = String(t('hero.tagline')).split(' · ');
 ---
 
 <section class="hero" id="hero">
-  <div class="container hero-container">
-    <div class="hero-heading">
+  <div class="container">
     <h1 class="hero-name animate-fade-in animate-delay-1">{t('hero.name')}</h1>
+    <div class="hero-row">
     <p class="hero-tagline animate-fade-in animate-delay-2">
       {roles.map((role, i) => (
         <>
@@ -22,7 +22,6 @@ const roles = String(t('hero.tagline')).split(' · ');
         </>
       ))}
     </p>
-    </div>
     <div class="hero-body">
     <p class="hero-description animate-fade-in animate-delay-3">
       {t('hero.description')}
@@ -44,6 +43,7 @@ const roles = String(t('hero.tagline')).split(' · ');
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         {t('hero.cta_resume')}
       </a>
+    </div>
     </div>
     </div>
   </div>
@@ -88,7 +88,7 @@ const roles = String(t('hero.tagline')).split(' · ');
     align-items: flex-start;
     gap: 0.2rem;
     margin-top: var(--space-lg);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     color: var(--color-text-secondary);
   }
 
@@ -111,28 +111,30 @@ const roles = String(t('hero.tagline')).split(' · ');
     margin-top: var(--space-xl);
   }
 
-  /* Wide screens: name and roles on the left, description and links on the right. */
+  /* Wide screens: the name runs across the full width, then a rule,
+     then roles on the left and description and links on the right. */
   @media (min-width: 960px) {
-    .hero-container {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: 4rem;
-      align-items: end;
-    }
-
     .hero-name {
-      max-width: 8ch;
+      font-size: clamp(6rem, 10.5vw, 9.5rem);
     }
 
-    .hero-body {
-      padding-left: var(--space-xl);
-      border-left: 1px solid var(--color-border-strong);
+    .hero-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 4rem;
+      margin-top: var(--space-xl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--color-border-strong);
     }
 
-    .hero-body .hero-description {
+    .hero-tagline,
+    .hero-description {
       margin-top: 0;
     }
 
+    .hero-tagline {
+      font-size: 1.375rem;
+    }
   }
 
   @media (max-width: 640px) {
@@ -141,7 +143,10 @@ const roles = String(t('hero.tagline')).split(' · ');
       padding: var(--space-2xl) 0;
     }
 
-    .hero-tagline,
+    .hero-tagline {
+      font-size: var(--text-lg);
+    }
+
     .hero-description {
       font-size: var(--text-md);
     }
