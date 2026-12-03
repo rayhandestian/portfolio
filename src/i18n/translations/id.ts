@@ -165,6 +165,7 @@ export const id = {
                     rce: "Remote code execution",
                     info: "Information disclosure",
                     sfb: "Security feature bypass",
+                    eop: "Elevation of privilege",
                 },
             },
             oss: {
