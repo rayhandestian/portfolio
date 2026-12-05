@@ -225,7 +225,7 @@ export const id = {
             "Saya adalah pendiri sekaligus <strong>pengembang tunggal</strong> Kaizen Network, jaringan server Minecraft Indonesia yang saya jalankan sejak 2022. Kini jaringan ini memiliki <strong>100.000+ akun terdaftar dan puncak 150 pemain bersamaan</strong>. Saya menangani seluruh stack: aplikasi TypeScript/Next.js, integrasi pembayaran, plugin Java kustom, dan operasional cloud, dari implementasi hingga deployment.",
             "Saya lulus dari program studi <strong>Ilmu Komputer</strong> di Universitas Pertamina pada Agustus 2026. Tugas akhir saya menerapkan <strong>fitur privasi untuk platform game online berdasarkan UU PDP</strong>.",
             "Saya juga mendirikan Packvertise, startup iklan di kemasan makanan yang masuk <strong>top 7 dari 31 tim</strong> di UPER CASE IB 2025.",
-            "Di luar itu, saya melakukan riset keamanan, dengan <strong>tujuh temuan kerentanan</strong> di Visual Studio Code, Windows PowerShell, dan .NET yang diakui Microsoft. Saya juga menjelajahi AI/ML dan berkecimpung di IoT."
+            "Di luar itu, saya melakukan riset keamanan, dengan <strong>delapan temuan kerentanan</strong> di Visual Studio Code, Windows PowerShell, dan .NET yang diakui Microsoft. Saya juga menjelajahi AI/ML dan berkecimpung di IoT."
         ]
     },
     contact: {
