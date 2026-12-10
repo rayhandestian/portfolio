@@ -49,7 +49,7 @@ export const id = {
             },
             web_platform: {
                 title: "Platform Web",
-                description: "Situs web Next.js dan TypeScript dengan toko (pembayaran Tripay dan Midtrans, konfirmasi webhook, dan pengiriman otomatis ke dalam game), login pemain lewat Discord dan Minecraft, leaderboard, tiket bantuan, dan Kaizen Network Wrapped, rekap tahunan untuk setiap pemain yang bisa dibagikan. Dilengkapi pembatasan permintaan, perlindungan bot Turnstile, dan panel admin dengan autentikasi JWT serta login dua faktor lewat passkey atau kode.",
+                description: "Situs web Next.js dan TypeScript dengan toko (pembayaran Tripay dan Midtrans, konfirmasi webhook, dan pengiriman otomatis ke dalam game), login pemain lewat Discord dan Minecraft, leaderboard, tiket bantuan, dan Kaizen Network Wrapped, rekap tahunan untuk setiap pemain yang bisa dibagikan. Juga membuat pelacak harga pasar dalam game yang diperbarui setiap jam, dan pembuat map art yang mengubah gambar apa pun menjadi map art di dalam game. Dilengkapi pembatasan permintaan, perlindungan bot Turnstile, dan panel admin dengan autentikasi JWT serta login dua faktor lewat passkey atau kode.",
             },
             infrastructure: {
                 title: "Infrastruktur",
@@ -75,7 +75,7 @@ export const id = {
             minecraftserver_id: {
                 title: "MinecraftServer.ID",
                 tagline: "Daftar server Minecraft Indonesia",
-                description: "Situs daftar server untuk komunitas Minecraft Indonesia. Frontend Next.js, REST API Express, dan worker latar BullMQ berbagi tipe TypeScript dan validator Zod dalam monorepo Turborepo, dengan PostgreSQL dan Redis.",
+                description: "Situs daftar server untuk komunitas Minecraft Indonesia, dengan voting yang mengirim hadiah lewat Votifier, pengecekan status dan uptime di latar yang menentukan peringkat, dasbor pemilik server, dan 11 alat server gratis. Frontend Next.js, REST API Express, dan worker latar BullMQ berbagi tipe TypeScript dan validator Zod dalam monorepo Turborepo, dengan PostgreSQL dan Redis.",
             },
             thesis: {
                 title: "Fitur Privasi untuk Kaizen Network",

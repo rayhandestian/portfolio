@@ -49,7 +49,7 @@ export const en = {
       },
       web_platform: {
         title: "Web Platform",
-        description: "Next.js and TypeScript website with a store (Tripay and Midtrans payments, webhook confirmation, and automated in-game delivery), Discord and Minecraft logins for players, leaderboards, support tickets, and Kaizen Network Wrapped, a shareable yearly recap for each player. Added rate limiting, Turnstile bot protection, and a JWT-authenticated admin panel with two-factor login through passkeys or codes.",
+        description: "Next.js and TypeScript website with a store (Tripay and Midtrans payments, webhook confirmation, and automated in-game delivery), Discord and Minecraft logins for players, leaderboards, support tickets, and Kaizen Network Wrapped, a shareable yearly recap for each player. Also built an in-game market price tracker updated every hour, and a map art maker that turns any image into in-game map art. Added rate limiting, Turnstile bot protection, and a JWT-authenticated admin panel with two-factor login through passkeys or codes.",
       },
       infrastructure: {
         title: "Infrastructure",
@@ -75,7 +75,7 @@ export const en = {
       minecraftserver_id: {
         title: "MinecraftServer.ID",
         tagline: "Minecraft server listing for Indonesia",
-        description: "Server listing site for the Indonesian Minecraft community. A Next.js frontend, an Express REST API, and BullMQ background workers share TypeScript types and Zod validators in a Turborepo monorepo, with PostgreSQL and Redis.",
+        description: "Server listing site for the Indonesian Minecraft community, with voting that sends Votifier rewards, background status and uptime checks that feed the rankings, an owner dashboard, and 11 free server tools. A Next.js frontend, an Express REST API, and BullMQ background workers share TypeScript types and Zod validators in a Turborepo monorepo, with PostgreSQL and Redis.",
       },
       thesis: {
         title: "Privacy Features for Kaizen Network",
