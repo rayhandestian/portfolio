@@ -166,6 +166,7 @@ export const en = {
           info: "Information disclosure",
           sfb: "Security feature bypass",
           eop: "Elevation of privilege",
+          dos: "Denial of service",
         },
       },
       oss: {
@@ -225,7 +226,7 @@ export const en = {
       "I'm the founder and <strong>sole developer</strong> of Kaizen Network, an Indonesian Minecraft server network I've run since 2022. It has grown to <strong>100,000+ registered accounts and 150 peak concurrent players</strong>. I own the whole stack: TypeScript/Next.js applications, payment integrations, custom Java plugins, and cloud operations, from implementation to deployment.",
       "I graduated in <strong>Computer Science</strong> from Universitas Pertamina (Indonesia) in August 2026. My thesis implemented <strong>privacy features for online game platforms based on UU PDP</strong>.",
       "I also founded Packvertise, an ad-on-packaging startup that reached the <strong>top 7 of 31 teams</strong> at UPER CASE IB 2025.",
-      "On the side, I do security research, with <strong>eight Microsoft-credited vulnerability finds</strong> in Visual Studio Code, Windows PowerShell, and .NET. I also explore AI/ML and dabble in IoT."
+      "On the side, I do security research, with <strong>nine Microsoft-credited vulnerability finds</strong> in Visual Studio Code, Windows PowerShell, and .NET. I also explore AI/ML and dabble in IoT."
     ]
   },
   contact: {
